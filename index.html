@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="sv">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Minusgradern – negativa tal, bråk och decimaltal</title>
+  <meta name="description" content="Matte för åk 8: negativa tal på tallinjen och termometern, räkna med minus, bråk och blandad form, räkna med bråk, decimaltal och avrundning – med modeller att utforska och uppgifter som anpassar sig.">
+  <meta name="theme-color" content="#24476b">
+  <!-- The revision: raise both with every change that goes live; the start screen shows them (core.js) -->
+  <meta name="skolappar:version" content="1">
+  <meta name="skolappar:updated" content="2026-12-05">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icon.svg">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="style.css">
+  <!-- Skolappar's snippet: anonymous counts of how the app is used, for its maker. Remove the line to opt out. -->
+  <script src="https://www.skolappar.org/kotten.js" defer></script>
+</head>
+<body>
+  <main id="app" class="app">
+    <!-- Top left is Kotten's (Skolappar's home button): the bar starts to the right of it (style.css, .bar) -->
+    <header class="bar">
+      <button class="back" id="back" type="button" hidden aria-label="Tillbaka till stationerna">‹ Stationer</button>
+      <span class="score" id="score" aria-live="polite">⭐ 0</span>
+      <button class="icon" id="sound" type="button" aria-label="Ljud på" aria-pressed="true">🔊</button>
+    </header>
+
+    <section class="screen" id="home">
+      <h1>Minusgradern</h1>
+      <p class="lead">Negativa tal, bråk och decimaltal: utforska en modell, gissa först – och räkna sedan allt svårare uppgifter.</p>
+      <div class="stations">
+        <button class="station" data-go="termo" type="button"><span class="emoji" aria-hidden="true">🌡️</span><b>Tallinjen och termometern</b><small>negativa tal, jämföra, skillnaden mellan temperaturer</small><em class="reach" id="reach-termo"></em><i id="star-termo"></i></button>
+        <button class="station" data-go="minus" type="button"><span class="emoji sym" aria-hidden="true">±</span><b>Räkna med minus</b><small>plus och minus, två tecken i rad, gånger och delat med</small><em class="reach" id="reach-minus"></em><i id="star-minus"></i></button>
+        <button class="station" data-go="brak" type="button"><span class="emoji sym" aria-hidden="true">¾</span><b>Bråk och blandad form</b><small>byta form, förkorta, jämföra bråk</small><em class="reach" id="reach-brak"></em><i id="star-brak"></i></button>
+        <button class="station" data-go="rakna" type="button"><span class="emoji sym" aria-hidden="true">½+⅓</span><b>Räkna med bråk</b><small>+ − · / med olika nämnare och blandad form</small><em class="reach" id="reach-rakna"></em><i id="star-rakna"></i></button>
+        <button class="station" data-go="dec" type="button"><span class="emoji" aria-hidden="true">🔍</span><b>Decimaltal och avrundning</b><small>zooma tallinjen, avrunda, bråk ↔ decimal</small><em class="reach" id="reach-dec"></em><i id="star-dec"></i></button>
+        <button class="station" data-go="quiz" type="button"><span class="emoji" aria-hidden="true">🎯</span><b>Blandad utmaning</b><small>åtta uppgifter från alla stationer</small><em class="reach" id="reach-quiz"></em><i id="star-quiz"></i></button>
+      </div>
+      <p class="facts">Åk 7–9, matematik – gjord för åk 8. En station tar ungefär fem minuter.</p>
+
+      <!-- For the adult (guide section startskarm): always in this order -->
+      <details class="adult">
+        <summary>För dig som är vuxen</summary>
+        <p><b>Lgr22, matematik åk 7–9:</b></p>
+        <ul class="lgr">
+          <li><b>MA.7-9.1.1</b> ”Reella tal och deras egenskaper samt talens användning i matematiska situationer.”</li>
+          <li><b>MA.7-9.1.4</b> ”Matematiska lagar och regler samt deras användning vid beräkningar med tal i bråk-, decimal- och potensform.”</li>
+          <li><b>MA.7-9.1.5</b> ”Metoder för beräkningar med tal i bråk- och decimalform vid överslagsräkning, huvudräkning och skriftlig beräkning. Användning av digitala verktyg vid beräkningar.”</li>
+        </ul>
+        <p><b>Vad appen tränar:</b> negativa tal på tallinjen och termometern (läsa av, jämföra, skillnader), räkning med negativa tal (två tecken i rad, teckenreglerna), bråkform och blandad form (byta form, förkorta, jämföra), räkning med bråk (+ − · / med olika nämnare, blandad form, negativa bråk) samt decimaltal (avrundning, bråk ↔ decimal, räkning). Varje station har sex uppgifter som klättrar från <b>Nivå 1</b> (åk 7) via <b>Nivå 2</b> (åk 8) och <b>Nivå 3</b> (åk 9) till <b>Kluring</b>. Rätt på första försöket ger en nivå upp, två missar en nivå ned.</p>
+        <p><b>Hur den fungerar:</b> varje station börjar med en modell att utforska – en termometer att dra i, hopp på tallinjen, bitar i staplar, bråk som rutor och en tallinje att zooma – och en fråga där eleven gissar först. Ett räknat exempel finns att öppna. Uppgifterna skapas slumpmässigt och räknas med exakta bråk, så svar och förklaringar alltid stämmer. Eleven svarar med en sifferknappsats med minustecken, decimalkomma och bråkstreck, eller väljer bland svar där de felaktiga bygger på vanliga misstag. Ett fel svar får en förklaring av just det misstaget; ledtrådar finns i tre steg; efter två försök visas lösningen, och när uppgiften är klar ritas den i modellen. Missade uppgifter kommer tillbaka som repetition, och varje station slutar med "Det här kan du nu". Allt står i text, så appen fungerar med ljudet avstängt.</p>
+        <p><b>I klassrummet:</b> visa en modell på tavlan och låt klassen gissa innan ni prövar – till exempel 2 − (−3) med hoppen, eller 2,449 avrundat med zoomen. Be eleverna förklara sina lösningar med matematiska ord: täljare, nämnare, förkorta, blandad form, avrunda.</p>
+        <p><b>Källor:</b> Skolverket, Lgr22 kursplan i matematik (centralt innehåll 7–9). Temperaturrekorden i en Kluring-uppgift: SMHI (38,0 °C i Ultuna 1933 och Målilla 1947, −52,6 °C i Vuoggatjålme 1966).</p>
+        <p><b>Credits:</b> inga röster, bilder eller typsnitt utifrån – allt är ritat i appen.</p>
+        <p>Inga konton, ingen reklam, inga uppgifter om barn. Stjärnor, nivåer och ljudval sparas bara på enheten.</p>
+        <p class="version-in" id="version-adult"></p>
+      </details>
+      <p class="version" id="version"></p>
+    </section>
+
+    <!-- The stations: app.js builds the inside of each (level, progress, the task and the model) -->
+    <section class="screen st" id="termo" hidden data-title="Tallinjen och termometern"></section>
+    <section class="screen st" id="minus" hidden data-title="Räkna med minus"></section>
+    <section class="screen st" id="brak" hidden data-title="Bråk och blandad form"></section>
+    <section class="screen st" id="rakna" hidden data-title="Räkna med bråk"></section>
+    <section class="screen st" id="dec" hidden data-title="Decimaltal och avrundning"></section>
+    <section class="screen st nomodel" id="quiz" hidden data-title="Blandad utmaning"></section>
+  </main>
+  <script src="core.js"></script>
+  <script src="num.js"></script>
+  <script src="tasks.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
